@@ -1,0 +1,2639 @@
+{
+  "meta": {
+    "funcionalidade": "API de Compras",
+    "dadosBanco": "Usuários, Produtos e Compras",
+    "arquivoDadosTeste": "README.md",
+    "swagger": "src/docs/swagger.json",
+    "url": "http://localhost:3000",
+    "apiTitle": "API de Compras",
+    "apiVersion": "1.0.0",
+    "executadoEm": "2026-12-04T01:04:22.923Z"
+  },
+  "results": [
+    {
+      "id": "CT01",
+      "title": "Health saudável",
+      "operation": "GET /health",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/health",
+        "headers": {}
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "unhealthy"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uptimeSeconds": {
+            "type": "integer"
+          },
+          "checks": {
+            "type": "object",
+            "properties": {
+              "database": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "up",
+                      "down"
+                    ]
+                  },
+                  "records": {
+                    "type": "object",
+                    "properties": {
+                      "users": {
+                        "type": "integer"
+                      },
+                      "products": {
+                        "type": "integer"
+                      },
+                      "purchases": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "memory": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "up",
+                      "down"
+                    ]
+                  },
+                  "rssMB": {
+                    "type": "number"
+                  },
+                  "heapUsedMB": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "response": {
+        "status": "healthy",
+        "version": "1.0.0",
+        "timestamp": "2026-12-04T01:04:20.351Z",
+        "startedAt": "2026-12-03T00:29:27.933Z",
+        "uptimeSeconds": 88509,
+        "checks": {
+          "database": {
+            "status": "up",
+            "records": {
+              "users": 5,
+              "products": 10,
+              "purchases": 5
+            }
+          },
+          "memory": {
+            "status": "up",
+            "rssMB": 26.39,
+            "heapUsedMB": 11.29
+          }
+        }
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT02",
+      "title": "Health com verificação falhando",
+      "operation": "GET /health",
+      "expectedStatus": 503,
+      "receivedStatus": null,
+      "executed": false,
+      "reason": "Exige derrubar o banco em memória ou estourar a memória do processo; não é possível provocar por requisição.",
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "unhealthy"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uptimeSeconds": {
+            "type": "integer"
+          },
+          "checks": {
+            "type": "object",
+            "properties": {
+              "database": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "up",
+                      "down"
+                    ]
+                  },
+                  "records": {
+                    "type": "object",
+                    "properties": {
+                      "users": {
+                        "type": "integer"
+                      },
+                      "products": {
+                        "type": "integer"
+                      },
+                      "purchases": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "memory": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "up",
+                      "down"
+                    ]
+                  },
+                  "rssMB": {
+                    "type": "number"
+                  },
+                  "heapUsedMB": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "passed": null,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT03",
+      "title": "Cadastro de usuário com sucesso",
+      "operation": "POST /users/register",
+      "expectedStatus": 201,
+      "receivedStatus": 201,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/users/register",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Teste Schema",
+          "email": "teste.schema.1796346260332@compras.com",
+          "password": "Teste@123"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "customer"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "response": {
+        "id": 6,
+        "name": "Teste Schema",
+        "email": "teste.schema.1796346260332@compras.com",
+        "role": "customer",
+        "createdAt": "2026-12-04T01:04:20.430Z"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT04",
+      "title": "Cadastro com dados inválidos",
+      "operation": "POST /users/register",
+      "expectedStatus": 400,
+      "receivedStatus": 400,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/users/register",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Teste Schema",
+          "email": "email-invalido",
+          "password": "Teste@123"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "VALIDATION_ERROR",
+        "message": "Dados de cadastro inválidos",
+        "details": [
+          {
+            "field": "email",
+            "message": "E-mail é obrigatório e deve ser válido"
+          }
+        ],
+        "requestId": "4daf8f9d-5c95-44e5-99ed-34e1433e1fc0"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT05",
+      "title": "Cadastro com e-mail já existente",
+      "operation": "POST /users/register",
+      "expectedStatus": 409,
+      "receivedStatus": 409,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/users/register",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Maria Duplicada",
+          "email": "maria@compras.com",
+          "password": "Teste@123"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "CONFLICT",
+        "message": "E-mail já cadastrado",
+        "requestId": "652889e3-92df-416c-abff-187279570583"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT06",
+      "title": "Login com sucesso",
+      "operation": "POST /users/login",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/users/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "maria@compras.com",
+          "password": "Maria@123"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Token JWT"
+          },
+          "tokenType": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "type": "string"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "customer"
+                ]
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "response": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsImVtYWlsIjoibWFyaWFAY29tcHJhcy5jb20iLCJyb2xlIjoiY3VzdG9tZXIiLCJpYXQiOjE3OTYzNDYyNjAsImV4cCI6MTc5NjM0OTg2MH0.kwcr7H2zitWZQmFpJS0c03vbs85IlH6QTcEE-U3gn4o",
+        "tokenType": "Bearer",
+        "expiresIn": "1h",
+        "user": {
+          "id": 2,
+          "name": "Maria Silva",
+          "email": "maria@compras.com",
+          "role": "customer",
+          "createdAt": "2026-12-03T00:29:32.601Z"
+        }
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT07",
+      "title": "Login com dados inválidos (sem senha)",
+      "operation": "POST /users/login",
+      "expectedStatus": 400,
+      "receivedStatus": 400,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/users/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "maria@compras.com"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "VALIDATION_ERROR",
+        "message": "Dados de login inválidos",
+        "details": [
+          {
+            "field": "password",
+            "message": "Senha é obrigatória"
+          }
+        ],
+        "requestId": "3887c5d3-3b10-4a48-99dc-99f4421dcfd6"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT08",
+      "title": "Login com senha errada",
+      "operation": "POST /users/login",
+      "expectedStatus": 401,
+      "receivedStatus": 401,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/users/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "maria@compras.com",
+          "password": "SenhaErrada@1"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "UNAUTHORIZED",
+        "message": "E-mail ou senha inválidos",
+        "requestId": "d9a132cf-35b4-4a77-b8b7-2c0c042d7588"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT09",
+      "title": "Usuário autenticado",
+      "operation": "GET /users/me",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/users/me",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "customer"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "response": {
+        "id": 2,
+        "name": "Maria Silva",
+        "email": "maria@compras.com",
+        "role": "customer",
+        "createdAt": "2026-12-03T00:29:32.601Z"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT10",
+      "title": "Usuário autenticado sem token",
+      "operation": "GET /users/me",
+      "expectedStatus": 401,
+      "receivedStatus": 401,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/users/me",
+        "headers": {}
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "UNAUTHORIZED",
+        "message": "Token não informado. Use o header Authorization: Bearer <token>",
+        "requestId": "e38db31e-65f1-435c-b283-0ca0eb325015"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT11",
+      "title": "Listar produtos",
+      "operation": "GET /products",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products",
+        "headers": {}
+      },
+      "expectedSchema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number"
+            },
+            "stock": {
+              "type": "integer"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "id": 1,
+          "name": "Arroz Integral 1kg",
+          "description": "Arroz integral tipo 1",
+          "category": "alimentos",
+          "price": 8.9,
+          "stock": 98,
+          "createdAt": "2026-12-03T00:29:32.645Z",
+          "updatedAt": "2026-12-03T00:31:44.149Z"
+        },
+        {
+          "id": 2,
+          "name": "Feijão Carioca 1kg",
+          "description": "Feijão carioca tipo 1",
+          "category": "alimentos",
+          "price": 7.5,
+          "stock": 80,
+          "createdAt": "2026-12-03T00:29:32.648Z",
+          "updatedAt": "2026-12-03T00:29:32.648Z"
+        },
+        {
+          "id": 3,
+          "name": "Café Torrado 500g",
+          "description": "Café torrado e moído",
+          "category": "alimentos",
+          "price": 18.9,
+          "stock": 50,
+          "createdAt": "2026-12-03T00:29:32.650Z",
+          "updatedAt": "2026-12-03T00:29:32.650Z"
+        },
+        {
+          "id": 4,
+          "name": "Leite Integral 1L",
+          "description": "Leite UHT integral",
+          "category": "bebidas",
+          "price": 5.49,
+          "stock": 117,
+          "createdAt": "2026-12-03T00:29:32.652Z",
+          "updatedAt": "2026-12-03T00:31:44.157Z"
+        },
+        {
+          "id": 5,
+          "name": "Suco de Laranja 1L",
+          "description": "Suco natural integral",
+          "category": "bebidas",
+          "price": 9.99,
+          "stock": 40,
+          "createdAt": "2026-12-03T00:29:32.654Z",
+          "updatedAt": "2026-12-03T00:29:32.654Z"
+        },
+        {
+          "id": 6,
+          "name": "Detergente 500ml",
+          "description": "Detergente neutro",
+          "category": "limpeza",
+          "price": 2.79,
+          "stock": 200,
+          "createdAt": "2026-12-03T00:29:32.656Z",
+          "updatedAt": "2026-12-03T00:29:32.656Z"
+        },
+        {
+          "id": 7,
+          "name": "Sabão em Pó 1kg",
+          "description": "Sabão em pó multiação",
+          "category": "limpeza",
+          "price": 15.9,
+          "stock": 30,
+          "createdAt": "2026-12-03T00:29:32.659Z",
+          "updatedAt": "2026-12-03T00:29:32.659Z"
+        },
+        {
+          "id": 8,
+          "name": "Papel Higiênico 12un",
+          "description": "Folha dupla, 12 rolos",
+          "category": "higiene",
+          "price": 21.9,
+          "stock": 3,
+          "createdAt": "2026-12-03T00:29:32.661Z",
+          "updatedAt": "2026-12-03T00:29:32.661Z"
+        },
+        {
+          "id": 9,
+          "name": "Creme Dental 90g",
+          "description": "Proteção anticáries",
+          "category": "higiene",
+          "price": 4.99,
+          "stock": 0,
+          "createdAt": "2026-12-03T00:29:32.664Z",
+          "updatedAt": "2026-12-03T00:29:32.664Z"
+        },
+        {
+          "id": 11,
+          "name": "Azeite Teste Schema 1796345866585",
+          "description": "Criado pelos testes de JSON Schema",
+          "category": "testes",
+          "price": 39.9,
+          "stock": 25,
+          "createdAt": "2026-12-04T00:57:47.566Z",
+          "updatedAt": "2026-12-04T00:57:47.566Z"
+        }
+      ],
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT12",
+      "title": "Cadastrar produto (admin)",
+      "operation": "POST /products",
+      "expectedStatus": 201,
+      "receivedStatus": 201,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/products",
+        "headers": {
+          "Authorization": "Bearer <token admin>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Azeite Teste Schema 1796346260332",
+          "description": "Criado pelos testes de JSON Schema",
+          "category": "testes",
+          "price": 39.9,
+          "stock": 25
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "stock": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "response": {
+        "id": 13,
+        "name": "Azeite Teste Schema 1796346260332",
+        "description": "Criado pelos testes de JSON Schema",
+        "category": "testes",
+        "price": 39.9,
+        "stock": 25,
+        "createdAt": "2026-12-04T01:04:21.032Z",
+        "updatedAt": "2026-12-04T01:04:21.032Z"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT13",
+      "title": "Cadastrar produto com dados inválidos",
+      "operation": "POST /products",
+      "expectedStatus": 400,
+      "receivedStatus": 400,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/products",
+        "headers": {
+          "Authorization": "Bearer <token admin>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Produto sem preço",
+          "stock": 5
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "VALIDATION_ERROR",
+        "message": "Dados do produto inválidos",
+        "details": [
+          {
+            "field": "price",
+            "message": "Preço é obrigatório e deve ser um número maior que zero"
+          }
+        ],
+        "requestId": "afa298f5-43cf-41f5-bbf2-9e39348b5a85"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT14",
+      "title": "Cadastrar produto sem token",
+      "operation": "POST /products",
+      "expectedStatus": 401,
+      "receivedStatus": 401,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/products",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Produto sem token",
+          "price": 1.5,
+          "stock": 1
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "UNAUTHORIZED",
+        "message": "Token não informado. Use o header Authorization: Bearer <token>",
+        "requestId": "99d00376-7b8c-4434-a43d-ac0986433d7a"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT15",
+      "title": "Cadastrar produto como customer",
+      "operation": "POST /products",
+      "expectedStatus": 403,
+      "receivedStatus": 403,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/products",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Produto customer",
+          "price": 1.5,
+          "stock": 1
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "FORBIDDEN",
+        "message": "Você não tem permissão para acessar este recurso",
+        "requestId": "bb2d17de-489f-4518-b037-78d568a01da9"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT16",
+      "title": "Detalhar produto existente",
+      "operation": "GET /products/{id}",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/1",
+        "headers": {}
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "stock": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "response": {
+        "id": 1,
+        "name": "Arroz Integral 1kg",
+        "description": "Arroz integral tipo 1",
+        "category": "alimentos",
+        "price": 8.9,
+        "stock": 98,
+        "createdAt": "2026-12-03T00:29:32.645Z",
+        "updatedAt": "2026-12-03T00:31:44.149Z"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT17",
+      "title": "Detalhar produto com id não numérico",
+      "operation": "GET /products/{id}",
+      "expectedStatus": 400,
+      "receivedStatus": 400,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/abc",
+        "headers": {}
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "VALIDATION_ERROR",
+        "message": "O id deve ser um número inteiro positivo",
+        "details": [
+          {
+            "field": "id",
+            "message": "O id deve ser um número inteiro positivo"
+          }
+        ],
+        "requestId": "9ba1915b-c4b9-49d5-acb5-ad1f611e1b84"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT18",
+      "title": "Detalhar produto inexistente",
+      "operation": "GET /products/{id}",
+      "expectedStatus": 404,
+      "receivedStatus": 404,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/999999",
+        "headers": {}
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "NOT_FOUND",
+        "message": "Produto não encontrado",
+        "requestId": "76cdc65e-7904-4a3a-ba09-94e5e2531a17"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT19",
+      "title": "Atualizar produto (admin)",
+      "operation": "PUT /products/{id}",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "executed": true,
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/products/14",
+        "headers": {
+          "Authorization": "Bearer <token admin>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "price": 11.25,
+          "stock": 20
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "stock": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "response": {
+        "id": 14,
+        "name": "Produto Teste Schema apoio 1796346261344",
+        "description": "Criado pelos testes de JSON Schema",
+        "category": "testes",
+        "price": 11.25,
+        "stock": 20,
+        "createdAt": "2026-12-04T01:04:21.403Z",
+        "updatedAt": "2026-12-04T01:04:21.486Z"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT20",
+      "title": "Atualizar produto com dados inválidos",
+      "operation": "PUT /products/{id}",
+      "expectedStatus": 400,
+      "receivedStatus": 400,
+      "executed": true,
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/products/14",
+        "headers": {
+          "Authorization": "Bearer <token admin>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "price": -5
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "VALIDATION_ERROR",
+        "message": "Dados do produto inválidos",
+        "details": [
+          {
+            "field": "price",
+            "message": "Preço é obrigatório e deve ser um número maior que zero"
+          }
+        ],
+        "requestId": "934016ad-82e5-4ea2-9aff-3492e516c986"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT21",
+      "title": "Atualizar produto sem token",
+      "operation": "PUT /products/{id}",
+      "expectedStatus": 401,
+      "receivedStatus": 401,
+      "executed": true,
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/products/14",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "price": 12
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "UNAUTHORIZED",
+        "message": "Token não informado. Use o header Authorization: Bearer <token>",
+        "requestId": "d0868d9e-6dcb-4ccf-a7e4-d5a9b4b3f127"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT22",
+      "title": "Atualizar produto como customer",
+      "operation": "PUT /products/{id}",
+      "expectedStatus": 403,
+      "receivedStatus": 403,
+      "executed": true,
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/products/14",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "price": 12
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "FORBIDDEN",
+        "message": "Você não tem permissão para acessar este recurso",
+        "requestId": "3045038f-61ff-495c-a83b-608bb5a4a9d6"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT23",
+      "title": "Atualizar produto inexistente",
+      "operation": "PUT /products/{id}",
+      "expectedStatus": 404,
+      "receivedStatus": 404,
+      "executed": true,
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/products/999999",
+        "headers": {
+          "Authorization": "Bearer <token admin>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "price": 12
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "NOT_FOUND",
+        "message": "Produto não encontrado",
+        "requestId": "88f8b84e-dfa8-4a4b-a1c0-451586563ff5"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT24",
+      "title": "Remover produto (admin)",
+      "operation": "DELETE /products/{id}",
+      "expectedStatus": 204,
+      "receivedStatus": 204,
+      "executed": true,
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/products/14",
+        "headers": {
+          "Authorization": "Bearer <token admin>"
+        }
+      },
+      "expectedSchema": null,
+      "response": null,
+      "contentType": null,
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT25",
+      "title": "Remover produto com id não numérico",
+      "operation": "DELETE /products/{id}",
+      "expectedStatus": 400,
+      "receivedStatus": 400,
+      "executed": true,
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/products/abc",
+        "headers": {
+          "Authorization": "Bearer <token admin>"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "VALIDATION_ERROR",
+        "message": "O id deve ser um número inteiro positivo",
+        "details": [
+          {
+            "field": "id",
+            "message": "O id deve ser um número inteiro positivo"
+          }
+        ],
+        "requestId": "2b32773b-57e3-43ff-bd7c-e7b2054e6f5f"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT26",
+      "title": "Remover produto sem token",
+      "operation": "DELETE /products/{id}",
+      "expectedStatus": 401,
+      "receivedStatus": 401,
+      "executed": true,
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/products/14",
+        "headers": {}
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "UNAUTHORIZED",
+        "message": "Token não informado. Use o header Authorization: Bearer <token>",
+        "requestId": "951a2989-0cc4-486a-b534-c1c9acf9bed1"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT27",
+      "title": "Remover produto como customer",
+      "operation": "DELETE /products/{id}",
+      "expectedStatus": 403,
+      "receivedStatus": 403,
+      "executed": true,
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/products/14",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "FORBIDDEN",
+        "message": "Você não tem permissão para acessar este recurso",
+        "requestId": "6ca91791-1a7e-45e1-96e0-29fce6afd582"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT28",
+      "title": "Remover produto inexistente",
+      "operation": "DELETE /products/{id}",
+      "expectedStatus": 404,
+      "receivedStatus": 404,
+      "executed": true,
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/products/999999",
+        "headers": {
+          "Authorization": "Bearer <token admin>"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "NOT_FOUND",
+        "message": "Produto não encontrado",
+        "requestId": "719d53d7-f6aa-470e-9d20-e895c7555305"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT29",
+      "title": "Listar compras (customer)",
+      "operation": "GET /purchases",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>"
+        }
+      },
+      "expectedSchema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "userId": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "integer"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Nome do produto no momento da compra"
+                  },
+                  "unitPrice": {
+                    "type": "number",
+                    "description": "Preço do produto no momento da compra"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "subtotal": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "paymentMethod": {
+              "type": "string",
+              "enum": [
+                "pix",
+                "credit_card",
+                "debit_card",
+                "boleto"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "paid"
+              ]
+            },
+            "totalItems": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "number"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "id": 1,
+          "userId": 2,
+          "items": [
+            {
+              "productId": 1,
+              "productName": "Arroz Integral 1kg",
+              "unitPrice": 8.9,
+              "quantity": 2,
+              "subtotal": 17.8
+            },
+            {
+              "productId": 2,
+              "productName": "Feijão Carioca 1kg",
+              "unitPrice": 7.5,
+              "quantity": 1,
+              "subtotal": 7.5
+            },
+            {
+              "productId": 4,
+              "productName": "Leite Integral 1L",
+              "unitPrice": 5.49,
+              "quantity": 6,
+              "subtotal": 32.94
+            }
+          ],
+          "paymentMethod": "pix",
+          "status": "paid",
+          "totalItems": 9,
+          "total": 58.24,
+          "createdAt": "2026-11-20T14:30:00.000Z"
+        },
+        {
+          "id": 2,
+          "userId": 2,
+          "items": [
+            {
+              "productId": 3,
+              "productName": "Café Torrado 500g",
+              "unitPrice": 18.9,
+              "quantity": 1,
+              "subtotal": 18.9
+            },
+            {
+              "productId": 6,
+              "productName": "Detergente 500ml",
+              "unitPrice": 2.79,
+              "quantity": 3,
+              "subtotal": 8.37
+            }
+          ],
+          "paymentMethod": "credit_card",
+          "status": "paid",
+          "totalItems": 4,
+          "total": 27.27,
+          "createdAt": "2026-11-25T10:00:00.000Z"
+        },
+        {
+          "id": 4,
+          "userId": 2,
+          "items": [
+            {
+              "productId": 1,
+              "productName": "Arroz Integral 1kg",
+              "unitPrice": 8.9,
+              "quantity": 2,
+              "subtotal": 17.8
+            },
+            {
+              "productId": 4,
+              "productName": "Leite Integral 1L",
+              "unitPrice": 5.49,
+              "quantity": 3,
+              "subtotal": 16.47
+            }
+          ],
+          "paymentMethod": "pix",
+          "status": "paid",
+          "totalItems": 5,
+          "total": 34.27,
+          "createdAt": "2026-12-03T00:31:44.161Z"
+        },
+        {
+          "id": 5,
+          "userId": 2,
+          "items": [
+            {
+              "productId": 12,
+              "productName": "Produto Teste Schema apoio 1796345868130",
+              "unitPrice": 11.25,
+              "quantity": 2,
+              "subtotal": 22.5
+            }
+          ],
+          "paymentMethod": "pix",
+          "status": "paid",
+          "totalItems": 2,
+          "total": 22.5,
+          "createdAt": "2026-12-04T00:57:49.238Z"
+        }
+      ],
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT30",
+      "title": "Listar compras com token inválido",
+      "operation": "GET /purchases",
+      "expectedStatus": 401,
+      "receivedStatus": 401,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer <token inválido>"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "UNAUTHORIZED",
+        "message": "Token inválido",
+        "requestId": "85e7fc17-bd00-4c34-97f1-aa4fe68d957a"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT31",
+      "title": "Realizar compra com sucesso",
+      "operation": "POST /purchases",
+      "expectedStatus": 201,
+      "receivedStatus": 201,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "items": [
+            {
+              "productId": 14,
+              "quantity": 2
+            }
+          ],
+          "paymentMethod": "pix"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "userId": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "productName": {
+                  "type": "string",
+                  "description": "Nome do produto no momento da compra"
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "description": "Preço do produto no momento da compra"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "subtotal": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "pix",
+              "credit_card",
+              "debit_card",
+              "boleto"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "paid"
+            ]
+          },
+          "totalItems": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "response": {
+        "id": 6,
+        "userId": 2,
+        "items": [
+          {
+            "productId": 14,
+            "productName": "Produto Teste Schema apoio 1796346261344",
+            "unitPrice": 11.25,
+            "quantity": 2,
+            "subtotal": 22.5
+          }
+        ],
+        "paymentMethod": "pix",
+        "status": "paid",
+        "totalItems": 2,
+        "total": 22.5,
+        "createdAt": "2026-12-04T01:04:22.196Z"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT32",
+      "title": "Realizar compra com forma de pagamento inválida",
+      "operation": "POST /purchases",
+      "expectedStatus": 400,
+      "receivedStatus": 400,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "items": [
+            {
+              "productId": 1,
+              "quantity": 1
+            }
+          ],
+          "paymentMethod": "dinheiro"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "VALIDATION_ERROR",
+        "message": "Dados da compra inválidos",
+        "details": [
+          {
+            "field": "paymentMethod",
+            "message": "Forma de pagamento deve ser uma de: pix, credit_card, debit_card, boleto"
+          }
+        ],
+        "requestId": "a9b9bffd-161e-46ee-9aca-da41e69e5c03"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT33",
+      "title": "Realizar compra sem token",
+      "operation": "POST /purchases",
+      "expectedStatus": 401,
+      "receivedStatus": 401,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "items": [
+            {
+              "productId": 1,
+              "quantity": 1
+            }
+          ],
+          "paymentMethod": "pix"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "UNAUTHORIZED",
+        "message": "Token não informado. Use o header Authorization: Bearer <token>",
+        "requestId": "849d61d1-3a8b-4bd2-8820-4f177665f0d9"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT34",
+      "title": "Realizar compra com produto inexistente",
+      "operation": "POST /purchases",
+      "expectedStatus": 404,
+      "receivedStatus": 404,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "items": [
+            {
+              "productId": 999999,
+              "quantity": 1
+            }
+          ],
+          "paymentMethod": "pix"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "NOT_FOUND",
+        "message": "Um ou mais produtos não foram encontrados",
+        "details": [
+          {
+            "productId": 999999,
+            "message": "Produto não encontrado"
+          }
+        ],
+        "requestId": "288a20c8-a1ea-4ce8-8369-e6e67387fcfb"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT35",
+      "title": "Realizar compra sem estoque (produto 9)",
+      "operation": "POST /purchases",
+      "expectedStatus": 422,
+      "receivedStatus": 422,
+      "executed": true,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "items": [
+            {
+              "productId": 9,
+              "quantity": 1
+            }
+          ],
+          "paymentMethod": "pix"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Estoque insuficiente para um ou mais produtos",
+        "details": [
+          {
+            "productId": 9,
+            "productName": "Creme Dental 90g",
+            "requested": 1,
+            "available": 0,
+            "message": "Estoque insuficiente"
+          }
+        ],
+        "requestId": "fbffe8c0-24c3-4406-8a22-c4664d0fe243"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT36",
+      "title": "Detalhar compra própria",
+      "operation": "GET /purchases/{id}",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases/1",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "userId": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "productName": {
+                  "type": "string",
+                  "description": "Nome do produto no momento da compra"
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "description": "Preço do produto no momento da compra"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "subtotal": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "pix",
+              "credit_card",
+              "debit_card",
+              "boleto"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "paid"
+            ]
+          },
+          "totalItems": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "response": {
+        "id": 1,
+        "userId": 2,
+        "items": [
+          {
+            "productId": 1,
+            "productName": "Arroz Integral 1kg",
+            "unitPrice": 8.9,
+            "quantity": 2,
+            "subtotal": 17.8
+          },
+          {
+            "productId": 2,
+            "productName": "Feijão Carioca 1kg",
+            "unitPrice": 7.5,
+            "quantity": 1,
+            "subtotal": 7.5
+          },
+          {
+            "productId": 4,
+            "productName": "Leite Integral 1L",
+            "unitPrice": 5.49,
+            "quantity": 6,
+            "subtotal": 32.94
+          }
+        ],
+        "paymentMethod": "pix",
+        "status": "paid",
+        "totalItems": 9,
+        "total": 58.24,
+        "createdAt": "2026-11-20T14:30:00.000Z"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT37",
+      "title": "Detalhar compra com id não numérico",
+      "operation": "GET /purchases/{id}",
+      "expectedStatus": 400,
+      "receivedStatus": 400,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases/abc",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "VALIDATION_ERROR",
+        "message": "O id deve ser um número inteiro positivo",
+        "details": [
+          {
+            "field": "id",
+            "message": "O id deve ser um número inteiro positivo"
+          }
+        ],
+        "requestId": "367553f4-4111-49d2-8284-ffadc32a1312"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "CT38",
+      "title": "Detalhar compra sem token",
+      "operation": "GET /purchases/{id}",
+      "expectedStatus": 401,
+      "receivedStatus": 401,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases/1",
+        "headers": {}
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "UNAUTHORIZED",
+        "message": "Token não informado. Use o header Authorization: Bearer <token>",
+        "requestId": "c57a4750-2517-4831-9097-52db3bb15dc4"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    },
+    {
+      "id": "CT39",
+      "title": "Detalhar compra inexistente",
+      "operation": "GET /purchases/{id}",
+      "expectedStatus": 404,
+      "receivedStatus": 404,
+      "executed": true,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases/999999",
+        "headers": {
+          "Authorization": "Bearer <token Maria (customer)>"
+        }
+      },
+      "expectedSchema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Código estável do erro"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Id da requisição, também presente nos logs e no header X-Request-Id"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "response": {
+        "error": "NOT_FOUND",
+        "message": "Compra não encontrada",
+        "requestId": "1a33826f-91cd-43f3-81c2-22a964bdad61"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "passed": true,
+      "errors": [],
+      "notes": [
+        "$.details: propriedade documentada (opcional) ausente na resposta"
+      ]
+    }
+  ]
+}

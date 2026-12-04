@@ -1,0 +1,23 @@
+{
+  "ownPurchaseId": 1,
+  "nonExistentId": 999999,
+  "nonNumericId": "abc",
+  "validPaymentMethod": "pix",
+  "validQuantity": 2,
+  "invalidPaymentMethod": {
+    "items": [{ "productId": 1, "quantity": 1 }],
+    "paymentMethod": "dinheiro"
+  },
+  "withoutToken": {
+    "items": [{ "productId": 1, "quantity": 1 }],
+    "paymentMethod": "pix"
+  },
+  "nonExistentProduct": {
+    "items": [{ "productId": 999999, "quantity": 1 }],
+    "paymentMethod": "pix"
+  },
+  "outOfStock": {
+    "items": [{ "productId": 9, "quantity": 1 }],
+    "paymentMethod": "pix"
+  }
+}

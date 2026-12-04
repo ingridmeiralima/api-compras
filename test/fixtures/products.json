@@ -1,0 +1,38 @@
+{
+  "seededProductId": 1,
+  "nonExistentId": 999999,
+  "nonNumericId": "abc",
+  "newProduct": {
+    "name": "Azeite Teste Automação",
+    "description": "Criado pelos testes automatizados",
+    "category": "testes",
+    "price": 39.9,
+    "stock": 25
+  },
+  "supportProduct": {
+    "name": "Produto Apoio Automação",
+    "description": "Criado pelos testes automatizados",
+    "category": "testes",
+    "price": 10.5,
+    "stock": 10
+  },
+  "invalidProduct": {
+    "name": "Produto sem preço",
+    "stock": 5
+  },
+  "unauthorizedProduct": {
+    "name": "Produto sem permissão",
+    "price": 1.5,
+    "stock": 1
+  },
+  "validUpdate": {
+    "price": 11.25,
+    "stock": 20
+  },
+  "invalidUpdate": {
+    "price": -5
+  },
+  "simpleUpdate": {
+    "price": 12
+  }
+}

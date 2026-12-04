@@ -1,0 +1,22 @@
+{
+  "registerValid": {
+    "name": "Teste Automação",
+    "emailPrefix": "teste.automacao",
+    "emailDomain": "compras.com",
+    "password": "Teste@123"
+  },
+  "registerInvalidEmail": {
+    "name": "Teste Automação",
+    "email": "email-invalido",
+    "password": "Teste@123"
+  },
+  "registerDuplicated": {
+    "name": "Maria Duplicada",
+    "password": "Teste@123"
+  },
+  "loginMissingPassword": {},
+  "loginWrongPassword": {
+    "password": "SenhaErrada@1"
+  },
+  "invalidToken": "token-invalido"
+}
