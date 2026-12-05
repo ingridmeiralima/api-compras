@@ -1,0 +1,82 @@
+name: Testes automatizados da API
+
+# Executa quando um pull request para a main é aberto, reaberto
+# ou atualizado (novos commits enviados para a branch do PR).
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+# Se um novo commit chegar no mesmo PR, cancela a execução anterior.
+concurrency:
+  group: testes-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Testes da API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      PORT: 3000
+      BASE_URL: http://localhost:3000
+      TEST_TIMEOUT: 10000
+      # Usuários de teste semeados pela própria API em memória (src/database/seed.js)
+      ADMIN_EMAIL: admin@compras.com
+      ADMIN_PASSWORD: Admin@123
+      CUSTOMER_EMAIL: maria@compras.com
+      CUSTOMER_PASSWORD: Maria@123
+
+    steps:
+      - name: 1) Clonar o projeto
+        uses: actions/checkout@v5
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      # O package-lock.json contém URLs de um registro npm interno, inacessível
+      # no GitHub. --replace-registry-host=always baixa tudo do registro público.
+      - name: 2) Instalar as dependências
+        run: npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=always
+
+      - name: 3) Iniciar a API
+        run: |
+          nohup npm start > api.log 2>&1 &
+          echo "API iniciada em segundo plano"
+
+      - name: 4) Aguardar a API ficar de pé (GET /health a cada 1s)
+        run: |
+          for tentativa in $(seq 1 60); do
+            if curl --silent --fail "$BASE_URL/health" > /dev/null; then
+              echo "API respondeu em /health após $tentativa tentativa(s)"
+              exit 0
+            fi
+            echo "Tentativa $tentativa: API ainda não respondeu, aguardando 1s..."
+            sleep 1
+          done
+          echo "::error::A API não respondeu em /health dentro de 60 segundos"
+          cat api.log
+          exit 1
+
+      # Se algum teste falhar, o mocha sai com código != 0 e o job falha,
+      # o que bloqueia o merge quando este check é obrigatório na main.
+      - name: 5) Executar os testes
+        run: npm test
+
+      - name: Publicar relatório dos testes
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: relatorio-testes
+          path: |
+            relatorios/mochawesome/
+            api.log
+          if-no-files-found: ignore
