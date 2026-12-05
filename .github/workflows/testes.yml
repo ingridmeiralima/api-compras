@@ -1,10 +1,20 @@
 name: Testes automatizados da API
 
-# Executa a cada push em branches criadas a partir da main (todas, exceto a própria main).
+# Executa quando um pull request para a main é aberto, reaberto
+# ou atualizado (novos commits enviados para a branch do PR).
 on:
-  push:
-    branches-ignore:
+  pull_request:
+    branches:
       - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+# Se um novo commit chegar no mesmo PR, cancela a execução anterior.
+concurrency:
+  group: testes-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   testes:
@@ -32,7 +42,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      # O package-lock.json pode conter URLs de um registro npm interno, inacessível
+      # O package-lock.json contém URLs de um registro npm interno, inacessível
       # no GitHub. --replace-registry-host=always baixa tudo do registro público.
       - name: 2) Instalar as dependências
         run: npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=always
@@ -56,6 +66,8 @@ jobs:
           cat api.log
           exit 1
 
+      # Se algum teste falhar, o mocha sai com código != 0 e o job falha,
+      # o que bloqueia o merge quando este check é obrigatório na main.
       - name: 5) Executar os testes
         run: npm test
 
